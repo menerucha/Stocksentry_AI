@@ -9,23 +9,6 @@ An AI-powered stock price prediction system that combines machine learning, FinB
 
 > ⚠️ **Disclaimer**: This tool is for educational and research purposes only. Not financial advice. Always do your own research before making investment decisions.
 
-## 📑 Table of Contents
-
-- [Key Features](#-key-features)
-- [Tech Stack](#️-tech-stack)
-- [Prerequisites](#-prerequisites)
-- [Quick Start](#-quick-start---step-by-step)
-- [Usage](#-usage)
-- [Supported Markets](#-supported-markets--currencies)
-- [How It Works](#-how-it-works)
-- [Configuration](#️-configuration)
-- [Project Structure](#️-project-structure)
-- [Troubleshooting](#-troubleshooting)
-- [Contributing](#-contributing)
-- [License](#-license)
-
-## 🎥 Demo
-
 ### Sample Prediction Output
 ```
 Company: Apple Inc. (AAPL)
@@ -141,29 +124,6 @@ streamlit run app.py
 
 **Your browser will automatically open** to http://localhost:8501
 
-### Step 6: Use the Stock Predictor
-
-1. **Enter a company** in the text box:
-   - Company name: "Apple", "Tesla", "Reliance", "Adani Power"
-   - Or ticker: "AAPL", "TSLA", "RELIANCE.NS", "ADANIPOWER.NS"
-
-2. **Click "Predict Stock Price"**
-
-3. **Wait 30-60 seconds** for:
-   - Stock data download
-   - News fetching (n8n webhook)
-   - Sentiment analysis (FinBERT)
-   - ML model training
-
-4. **View Results**:
-   - Current price with currency (₹ for India, $ for US)
-   - Tomorrow's predicted price
-   - Expected change %
-   - Interactive charts
-   - Sentiment analysis
-
----
-
 ## 🔄 Running Again (After First Setup)
 
 Every time you want to use the app:
@@ -213,20 +173,6 @@ Once running:
 python backend.py
 # Follow the prompts to enter company/ticker
 ```
-
-## 🌍 Supported Markets & Currencies
-
-| Exchange | Suffix | Currency | Example |
-|----------|--------|----------|---------|
-| US (NASDAQ/NYSE) | - | $ (USD) | AAPL, MSFT, GOOGL |
-| India (NSE) | .NS | ₹ (INR) | RELIANCE.NS, TCS.NS |
-| India (BSE) | .BO | ₹ (INR) | TATAMOTORS.BO |
-| UK (LSE) | .L | £ (GBP) | BP.L, HSBA.L |
-| Europe | .PA/.DE/.MI | € (EUR) | SAP.DE, AIR.PA |
-| Japan | .T | ¥ (JPY) | SONY.T, 7203.T |
-| Hong Kong | .HK | HK$ | 0700.HK |
-| Canada | .TO | CA$ | SHOP.TO |
-| Australia | .AX | A$ | BHP.AX |
 
 ## 📊 How It Works
 
@@ -293,78 +239,6 @@ Key packages:
 
 See `requirements.txt` for complete list.
 
-## 🎯 Example Companies
-
-Try these company names:
-- **US**: Apple, Microsoft, Tesla, Amazon, Google
-- **India**: Reliance Industries, Tata Motors, Adani Power, HDFC Bank
-- **Or use tickers directly**: AAPL, TSLA, RELIANCE.NS, TATAMOTORS.NS
-
-## 🔧 Troubleshooting
-
-### Common Issues
-
-#### FinBERT Model Download
-**Problem**: First run takes long time or fails  
-**Solution**: 
-- First run downloads ~400MB FinBERT model
-- Ensure stable internet connection
-- Model is cached locally after first download
-- Check `~/.cache/huggingface/` for downloaded models
-
-#### Execution Policy Error (Windows)
-**Problem**: `.\venv\Scripts\Activate.ps1 cannot be loaded`  
-**Solution**:
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-```
-
-#### Webhook Timeouts
-**Problem**: n8n webhook times out or fails  
-**Solution**: 
-- System continues with existing Google Sheet data
-- Check n8n workflow status
-- Verify webhook URL in settings
-- Use test_webhook.py to debug
-
-#### Missing Stock Data
-**Problem**: "No data available for this ticker"  
-**Solution**: 
-- Verify ticker symbol is correct
-- Add exchange suffix (.NS for NSE, .BO for BSE, etc.)
-- Some stocks have limited historical data
-- Try different date ranges (3-6 months recommended)
-
-#### Currency Not Showing Correctly
-**Problem**: Wrong currency symbol displayed  
-**Solution**: 
-- Ensure ticker has correct exchange suffix
-- Examples: RELIANCE.NS (₹), AAPL ($), BP.L (£)
-- Check supported markets table
-
-#### Import Errors
-**Problem**: `ModuleNotFoundError`  
-**Solution**:
-```powershell
-# Reinstall all dependencies
-pip install -r requirements.txt --force-reinstall
-
-# Or install specific package
-pip install streamlit yfinance transformers
-```
-
-#### Port Already in Use
-**Problem**: `Port 8501 is already in use`  
-**Solution**:
-```powershell
-# Use different port
-streamlit run app.py --server.port 8502
-
-# Or kill existing process
-netstat -ano | findstr :8501
-taskkill /PID <process_id> /F
-```
-
 ## 📝 Important Notes
 
 - **Educational Purpose**: Predictions are for educational and research purposes only - **NOT financial advice**
@@ -386,77 +260,6 @@ taskkill /PID <process_id> /F
 - [ ] Email/SMS alerts for price targets
 - [ ] API endpoint for programmatic access
 
-## ❓ Frequently Asked Questions (FAQ)
-
-### Q: Is this suitable for real trading decisions?
-**A**: No. This is an educational project. Never make investment decisions based solely on AI predictions. Always consult financial advisors and do thorough research.
-
-### Q: How accurate are the predictions?
-**A**: Accuracy varies by stock and market conditions. The model is trained on historical data and sentiment, but markets are unpredictable. Use predictions as one of many data points.
-
-### Q: Can I use this for cryptocurrencies?
-**A**: Yes! Use crypto tickers like `BTC-USD`, `ETH-USD`, etc. However, crypto markets are highly volatile.
-
-### Q: How often should I retrain the model?
-**A**: The model retrains automatically on each prediction using the latest 6 months of data.
-
-### Q: What if my company name isn't recognized?
-**A**: Use the exact ticker symbol with exchange suffix (e.g., `RELIANCE.NS` for Reliance on NSE).
-
-### Q: Can I run this on a server 24/7?
-**A**: Yes! Deploy on cloud platforms like AWS, Google Cloud, or Heroku. Update the Streamlit config for production use.
-
-### Q: Does it work without the n8n webhook?
-**A**: Yes. If the webhook fails, it falls back to Google Sheets data or continues without sentiment analysis.
-
-### Q: How much RAM do I need?
-**A**: Minimum 4GB RAM recommended. 8GB+ preferred for smooth operation with FinBERT model.
-
-## 🤝 Contributing
-
-We welcome contributions! Here's how you can help:
-
-1. **Fork the repository**
-   ```bash
-   git clone https://github.com/Navneetg2003/StockSentry-AI.git
-   ```
-
-2. **Create a feature branch**
-   ```bash
-   git checkout -b feature/amazing-feature
-   ```
-
-3. **Make your changes**
-   - Add new features
-   - Fix bugs
-   - Improve documentation
-   - Optimize performance
-
-4. **Commit your changes**
-   ```bash
-   git commit -m "Add: amazing feature description"
-   ```
-
-5. **Push to your branch**
-   ```bash
-   git push origin feature/amazing-feature
-   ```
-
-6. **Open a Pull Request**
-   - Provide clear description of changes
-   - Include screenshots/examples if applicable
-   - Reference any related issues
-
-### Contribution Guidelines
-- Follow PEP 8 style guide for Python code
-- Add comments for complex logic
-- Update README.md if needed
-- Test thoroughly before submitting
-
-## 📄 License
-
-This project is open source and available under the MIT License.
-
 ## 🙏 Acknowledgments
 
 - **FinBERT Model**: [ProsusAI/finbert](https://huggingface.co/ProsusAI/finbert) for financial sentiment analysis
@@ -471,16 +274,3 @@ This project is open source and available under the MIT License.
 - **GitHub Issues**: [Report bugs or request features](https://github.com/Navneetg2003/StockSentry-AI/issues)
 - **Developer**: [Navneetg2003](https://github.com/Navneetg2003)
 
-## ⭐ Show Your Support
-
-If you find this project helpful, please consider:
-- ⭐ Starring the repository
-- 🐛 Reporting bugs
-- 💡 Suggesting new features
-- 🤝 Contributing to the code
-
----
-
-**Made with ❤️ by stock market enthusiasts for AI learners**
-
-*Last Updated: November 2025*
