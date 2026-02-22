@@ -8,50 +8,54 @@
 An AI-powered stock price prediction system that combines machine learning, FinBERT sentiment analysis, and real-time news integration to predict next-day stock prices with high accuracy.
 
 > ⚠️ **Disclaimer**: This tool is for educational and research purposes only. Not financial advice. Always do your own research before making investment decisions.
+---
 
-### Sample Prediction Output
-```
-Company: Apple Inc. (AAPL)
-Current Price: $185.50
-Predicted Price (Next Day): $187.25
-Expected Change: +0.94% ↗️
-Sentiment Score: 0.68 (Positive)
-Confidence: High
-```
+## 🧠 System Architecture
 
-### What You'll See
-- 📊 Real-time stock price charts
-- 📰 Latest news headlines with sentiment scores
-- 🤖 ML model predictions with confidence levels
-- 📈 Historical price trends and technical indicators
-- 💹 Multi-timeframe analysis
+The pipeline flows from raw data ingestion to a weighted prediction output:
 
-## 🌟 Key Features
+1. **User Input:** Ticker selection via Dashboard.
+2. **Data Ingestion:** Historical data fetched via `yfinance`.
+3. **Feature Engineering:** Calculation of 20+ technical indicators.
+4. **Model Execution:** Parallel processing through Technical ML (RF, XGBoost) and FinBERT Sentiment Analysis.
+5. **Synthesis:** Weighted prediction output displayed on the Streamlit UI.
 
-### 🤖 AI & Machine Learning
-- **Dual ML Models**: Random Forest and XGBoost with time-series cross-validation
-- **FinBERT Sentiment Analysis**: Analyzes financial news using state-of-the-art NLP
-- **Feature Engineering**: 20+ technical indicators including MA, volatility, and momentum
+---
 
-### 📊 Market Coverage
-- **Multi-Market Support**: US, Indian (NSE/BSE), UK, European, Japanese exchanges
-- **Smart Ticker Resolution**: Enter "Apple" or "AAPL" - both work!
-- **Dynamic Currency Display**: Auto-detects exchange and shows correct currency (₹, $, £, €, ¥)
+## ✨ Core Features
 
-### 🎨 User Experience
-- **Interactive Dashboard**: Beautiful Streamlit UI with real-time charts
-- **Live News Integration**: Fetches latest headlines via n8n workflow
-- **Comprehensive Visualizations**: Plotly charts, price trends, sentiment graphs
-- **One-Click Predictions**: Simple interface for complex analysis
+* **Dual ML Models:** High-performance forecasting using Random Forest and XGBoost.
+* **FinBERT Sentiment Scoring:** Advanced NLP specifically pre-trained for financial language.
+* **Rich Feature Engineering:** 20+ technical indicators (Moving Averages, RSI, MACD, etc.).
+* **Global Market Support:** Real-time data for US (NYSE/NASDAQ), India (NSE/BSE), UK (LSE), and Crypto.
+* **Interactive Dashboard:** Built with Streamlit for seamless data visualization.
+* **Time-Series Validation:** Robust testing logic specifically for sequential financial data.
 
-## 🛠️ Tech Stack
+---
 
-- **Frontend**: Streamlit
-- **ML/AI**: scikit-learn, XGBoost, HuggingFace Transformers (FinBERT)
-- **Data**: yfinance, pandas, numpy
-- **Visualization**: Plotly, Matplotlib, Seaborn
-- **Integration**: n8n webhook, Google Sheets API
+## 📊 Model Pipeline
 
+The prediction engine follows a strict 7-step process:
+1. **Fetch Data:** Pull 6 months of historical OHLCV data.
+2. **Engineer Features:** Calculate technical indicators and oscillators.
+3. **News Extraction:** Scrape/Fetch the latest relevant financial headlines.
+4. **Sentiment Analysis:** Compute a polarity score using the FinBERT model.
+5. **Training:** Execute model training with time-series cross-validation.
+6. **Prediction:** Generate the base next-day price forecast.
+7. **Adjustment:** Apply a sentiment-weighted modifier (weighted at 15% of final output).
+
+---
+
+## 🛠 Tech Stack
+
+| Category | Tools |
+| :--- | :--- |
+| **Frontend** | Streamlit |
+| **Machine Learning** | scikit-learn, XGBoost, HuggingFace (FinBERT) |
+| **Data Processing** | Pandas, NumPy, yfinance |
+| **Visualization** | Plotly, Matplotlib |
+
+---
 ## 📋 Prerequisites
 
 - Python 3.8 or higher
@@ -185,6 +189,17 @@ python backend.py
 7. **Prediction**: Combines ML prediction with sentiment-weighted adjustment
 8. **Results**: Displays predicted next-day price with currency and change percentage
 
+
+### Sample Prediction Output
+```
+Company: Apple Inc. (AAPL)
+Current Price: $185.50
+Predicted Price (Next Day): $187.25
+Expected Change: +0.94% ↗️
+Sentiment Score: 0.68 (Positive)
+Confidence: High
+```
+
 ## ⚙️ Configuration
 
 ### Environment Variables (Optional)
@@ -271,6 +286,6 @@ See `requirements.txt` for complete list.
 
 ## 📞 Contact & Support
 
-- **GitHub Issues**: [Report bugs or request features](https://github.com/Navneetg2003/StockSentry-AI/issues)
-- **Developer**: [Navneetg2003](https://github.com/Navneetg2003)
+- **GitHub Issues**: [Report bugs or request features](https://github.com/menerucha/StockSentry-AI/issues)
+- **Developer**: [menerucha](https://github.com/menerucha)
 
