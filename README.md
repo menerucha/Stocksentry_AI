@@ -158,7 +158,6 @@ deactivate
 ## 🎯 Access the App
 Once running:
 - **Local**: http://localhost:8501
-- **Network**: http://<your-ip>:8501 (for other devices on same network)
 
 ## 💻 Usage
 
